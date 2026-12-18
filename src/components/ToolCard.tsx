@@ -8,14 +8,19 @@ import type { ToolsType } from '@/types';
 
 export const ToolCard = ({ tool }: { tool: ToolsType }) => {
   return (
-    <div className='border border-neutral-700 rounded-md flex justify-center items-center flex-col py-4'>
+    <div className='flex size-32 flex-col items-center justify-center gap-3 rounded-md border border-neutral-700 px-2'>
       <img
         src={tool.imgSrc}
-        alt={tool.label}
-        width='50px'
+        alt=''
+        className='size-12 object-contain'
       />
 
-      <p className='font-bold mt-2'>{tool.label}</p>
+      <p
+        className='w-full truncate text-center font-bold'
+        title={tool.label}
+      >
+        {tool.label}
+      </p>
     </div>
   );
 };

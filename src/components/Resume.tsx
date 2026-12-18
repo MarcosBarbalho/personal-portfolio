@@ -99,7 +99,7 @@ export const Resume = () => {
           {tools.map((tool) => (
             <div
               key={tool.label}
-              className='mr-5 w-32'
+              className='mr-5'
             >
               <ToolCard tool={tool} />
             </div>
