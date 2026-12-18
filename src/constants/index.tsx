@@ -141,6 +141,7 @@ const experience: ExperienceType[] = [
 ];
 
 const tools: ToolsType[] = [
+  // Backend
   {
     label: 'PHP',
     imgSrc: '/images/tools/php.svg',
@@ -150,17 +151,30 @@ const tools: ToolsType[] = [
     imgSrc: '/images/tools/laravel.svg',
   },
   {
-    label: 'Docker',
-    imgSrc: '/images/tools/docker.svg',
+    label: 'Python',
+    imgSrc: '/images/tools/python.svg',
   },
   {
-    label: 'MySQL',
-    imgSrc: '/images/tools/mysql.svg',
+    label: 'Django',
+    imgSrc: '/images/tools/django.svg',
   },
   {
-    label: 'Postgres',
-    imgSrc: '/images/tools/postgresql.svg',
+    label: 'FastAPI',
+    imgSrc: '/images/tools/fastapi.svg',
   },
+  {
+    label: 'Java',
+    imgSrc: '/images/tools/java.svg',
+  },
+  {
+    label: 'Spring',
+    imgSrc: '/images/tools/spring.svg',
+  },
+  {
+    label: 'Node.js',
+    imgSrc: '/images/tools/nodejs.svg',
+  },
+  // Frontend
   {
     label: 'JavaScript',
     imgSrc: '/images/tools/javascript.svg',
@@ -178,16 +192,21 @@ const tools: ToolsType[] = [
     imgSrc: '/images/tools/vue.svg',
   },
   {
-    label: 'Node.js',
-    imgSrc: '/images/tools/nodejs.svg',
+    label: 'Angular',
+    imgSrc: '/images/tools/angular.svg',
+  },
+  // Databases & Infra
+  {
+    label: 'MySQL',
+    imgSrc: '/images/tools/mysql.svg',
   },
   {
-    label: 'Express.js',
-    imgSrc: '/images/tools/expressjs.svg',
+    label: 'Postgres',
+    imgSrc: '/images/tools/postgresql.svg',
   },
   {
-    label: 'Tailwind CSS',
-    imgSrc: '/images/tools/tailwindcss.svg',
+    label: 'Docker',
+    imgSrc: '/images/tools/docker.svg',
   },
 ];
 
