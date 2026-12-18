@@ -21,7 +21,7 @@ export const Hero = () => {
 
       <h1 className='text-4xl md:text-5xl lg:text-6xl font-semibold capitalize mt-2 max-w-3xl md:leading-16'>
         I'm <span className='text-primary'>Marcos</span>, fullstack developer
-        with almost a decade of experience.
+        with 8+ years of experience.
       </h1>
 
       <div className='mt-5 flex gap-2'>

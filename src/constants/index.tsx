@@ -243,7 +243,7 @@ const services: ServiceType[] = [
 
 const statsData: StatsType[] = [
   {
-    number: '07+',
+    number: '08+',
     label: 'Years Of Experience',
   },
   {

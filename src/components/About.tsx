@@ -45,7 +45,7 @@ export const About = () => {
       />
 
       <p className='mt-4 text-neutral-300'>
-        I’m a Full Stack Developer with 7+ years of experience. I specialize in
+        I’m a Full Stack Developer with 8+ years of experience. I specialize in
         scalable backend systems, APIs, and event-driven architectures, and I
         bring frontend experience with React and Vue to deliver complete
         products.
