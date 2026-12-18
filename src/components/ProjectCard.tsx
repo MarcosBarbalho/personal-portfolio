@@ -6,27 +6,37 @@
 // Types
 import type { ProjectType } from '@/types';
 
-export const ProjectCard = ({ imgSrc, tags, title }: ProjectType) => {
+export const ProjectCard = ({
+  imgSrc,
+  tags,
+  title,
+  projectLink,
+}: ProjectType) => {
   return (
-    <div className='relative'>
+    <a
+      href={projectLink}
+      target='_blank'
+      rel='noopener noreferrer'
+      className='group relative block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary'
+    >
       <figure className='overflow-hidden rounded-md'>
         <img
           src={imgSrc}
           alt={title}
-          className='rounded-md transition duration-500 hover:scale-115 w-full'
+          className='rounded-md transition duration-500 group-hover:scale-115 w-full'
         />
       </figure>
 
       <div className='absolute bottom-0 p-2 flex gap-2'>
-        {tags.map((tag, i) => (
+        {tags.map((tag) => (
           <span
-            key={i}
-            className='bg-accent hover:bg-primary hover:text-black py-1 px-2 rounded-sm text-sm cursor-pointer'
+            key={tag}
+            className='bg-accent group-hover:bg-primary group-hover:text-black py-1 px-2 rounded-sm text-sm transition-colors'
           >
             {tag}
           </span>
         ))}
       </div>
-    </div>
+    </a>
   );
 };
