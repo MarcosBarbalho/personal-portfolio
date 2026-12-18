@@ -3,25 +3,12 @@
  * @license Apache-2.0
  */
 
-// Node Modules
-import { motion } from 'motion/react';
-
-// Custom Modules
-import { fadeUp } from '@/lib/animations';
-
 // Types
 import type { ProjectType } from '@/types';
 
-export const ProjectCard = ({
-  imgSrc,
-  tags,
-  title,
-}: ProjectType) => {
+export const ProjectCard = ({ imgSrc, tags, title }: ProjectType) => {
   return (
-    <motion.div
-      variants={fadeUp}
-      className='relative'
-    >
+    <div className='relative'>
       <figure className='overflow-hidden rounded-md'>
         <img
           src={imgSrc}
@@ -40,6 +27,6 @@ export const ProjectCard = ({
           </span>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 };

@@ -3,12 +3,6 @@
  * @license Apache-2.0
  */
 
-// Node Modules
-import { motion } from 'motion/react';
-
-// Custom Modules
-import { fadeUp } from '@/lib/animations';
-
 // Assets
 import { SparkleIcon } from 'lucide-react';
 
@@ -21,19 +15,13 @@ export const SectionHeader = ({
 }) => {
   return (
     <>
-      <motion.p
-        variants={fadeUp}
-        className='flex items-center justify-center py-1 gap-2 border border-neutral-600 rounded-sm w-32'
-      >
+      <p className='flex items-center justify-center py-1 gap-2 border border-neutral-600 rounded-sm w-32'>
         <SparkleIcon size={15} /> {subtitle}
-      </motion.p>
+      </p>
 
-      <motion.h2
-        variants={fadeUp}
-        className='text-4xl font-bold capitalize mt-2 md:max-w-3xl'
-      >
+      <h2 className='text-4xl font-bold capitalize mt-2 md:max-w-3xl'>
         {title}
-      </motion.h2>
+      </h2>
     </>
   );
 };
