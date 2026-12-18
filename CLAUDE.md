@@ -29,7 +29,7 @@ There are no tests; `npm run build` is the type-check gate.
 ## Architecture
 
 - **Layout split across two roots**: `src/main.tsx` renders the fixed/side chrome (`Sidebar`, `FloatingMenu`, `Profile`) next to `<App />`, and `src/App.tsx` renders the scrolling content sections in order (`Hero`, `Stats`, `Projects`, `About`, `Services`, `Resume`, `Contact`).
-- **Content is data-driven**: all text, links, projects, experience, tools, services and stats live in `src/constants/index.tsx` (typed by `src/types/index.tsx`) and are exported in a single `export { ... }` block at the bottom. To change portfolio content, edit constants rather than components. Image paths there are absolute public paths (e.g. `/images/tools/python.svg` → `public/images/tools/`).
+- **Content is data-driven**: all text, links, projects, experience, tools, services and stats live in `src/constants/index.tsx` (typed by `src/types/index.tsx`) and are exported in a single `export { ... }` block at the bottom. To change portfolio content, edit constants rather than components; section components map over these arrays and pass items to `*Card` components. Image paths there are absolute public paths (e.g. `/images/tools/python.svg` → `public/images/tools/`).
 - **Navigation is hash-anchor based**: `navLinks` hrefs (`#hero`, `#projects`, …) must match the `id` on each section component. Buttons that jump to a section use `<Button asChild><a href='#id'>`.
 - **Contact form** (`ContactForm.tsx`) posts to Web3Forms from the browser; it needs `VITE_WEB3FORMS_ACCESS_KEY` (see `.env.example`, put it in `.env.local` / the host's env vars) and renders nothing while that is unset.
 - **`testimonials` in constants is placeholder data** (not real reviews) — don't render it.
@@ -42,3 +42,4 @@ There are no tests; `npm run build` is the type-check gate.
 
 - Prettier: single quotes (including JSX), semicolons, 80 cols, one JSX attribute per line.
 - Components are named exports (`export const Foo = () => ...`), with a `@copyright` / `@license Apache-2.0` header and imports grouped under comments (`// Node Modules`, `// Custom Modules`, `// Components`, `// Constants`).
+- TS is strict about unused locals/params and uses `verbatimModuleSyntax` — use `import type` for type-only imports.
