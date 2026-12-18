@@ -63,6 +63,7 @@ export const Resume = () => {
               <ExpCard
                 key={i}
                 item={item}
+                institutePrefix='Course by'
               />
             ))}
           </div>
