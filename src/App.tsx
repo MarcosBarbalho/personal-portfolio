@@ -15,7 +15,7 @@ import { Footer } from '@/components/Footer';
 
 export const App = () => {
   return (
-    <main className='flex flex-col container mx-auto p-10 max-w-4xl lg:pr-10 lg:pl-0 lg:max-w-6xl'>
+    <main className='flex flex-col container mx-auto p-10 max-w-4xl lg:pr-32 lg:pl-0 lg:max-w-6xl'>
       <Hero />
       <Stats />
       <Projects />
