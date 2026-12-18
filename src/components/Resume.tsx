@@ -4,10 +4,8 @@
  */
 
 // Node Modules
-import { motion } from 'motion/react';
-
-// Custom Modules
-import { staggerContainer, fadeUp } from '@/lib/animations';
+import { useSyncExternalStore } from 'react';
+import MarqueeImport from 'react-fast-marquee';
 
 // Components
 import { SectionHeader } from '@/components/SectionHeader';
@@ -17,13 +15,29 @@ import { ToolCard } from '@/components/ToolCard';
 // Constants
 import { education, experience, tools } from '@/constants';
 
+// react-fast-marquee ships only CommonJS; Vite's dev pre-bundling hands back
+// the module object ({ default: Marquee }) while the production build unwraps it.
+const Marquee =
+  (MarqueeImport as unknown as { default?: typeof MarqueeImport }).default ??
+  MarqueeImport;
+
+const reducedMotionQuery = window.matchMedia(
+  '(prefers-reduced-motion: reduce)',
+);
+
+const subscribeReducedMotion = (onChange: () => void) => {
+  reducedMotionQuery.addEventListener('change', onChange);
+  return () => reducedMotionQuery.removeEventListener('change', onChange);
+};
+
 export const Resume = () => {
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => reducedMotionQuery.matches,
+  );
+
   return (
-    <motion.section
-      initial='hidden'
-      whileInView='visible'
-      viewport={{ once: true, amount: 0.3 }}
-      variants={staggerContainer(0)}
+    <section
       className='mt-30 scroll-mt-10'
       id='resume'
     >
@@ -32,22 +46,16 @@ export const Resume = () => {
         title='Education and pratical experience.'
       />
 
-      <motion.p
-        variants={fadeUp}
-        className='mt-4 text-neutral-300'
-      >
+      <p className='mt-4 text-neutral-300'>
         I hold a Bachelor’s degree in Information Systems, which provided me
         with a strong foundation in software development, systems analysis,
         databases, and software engineering principles. This academic background
         supported my transition into full-stack development and strengthened my
         ability to design scalable and maintainable solutions.
-      </motion.p>
+      </p>
 
       <div className='grid gap-x-10 my-16 md:grid-cols-2'>
-        <motion.div
-          variants={fadeUp}
-          className='mb-16 md:mb-0'
-        >
+        <div className='mb-16 md:mb-0'>
           <h2 className='text-3xl font-semibold mb-8'>Education</h2>
 
           <div className='space-y-8 border-l border-neutral-700 pl-6'>
@@ -55,12 +63,13 @@ export const Resume = () => {
               <ExpCard
                 key={i}
                 item={item}
+                institutePrefix='Course by'
               />
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div variants={fadeUp}>
+        <div>
           <h2 className='text-3xl font-semibold mb-8'>Work Experience</h2>
 
           <div className='space-y-8 border-l border-border pl-6'>
@@ -71,29 +80,33 @@ export const Resume = () => {
               />
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <div className='my-16'>
-        <motion.h2
-          variants={fadeUp}
-          className='text-3xl font-semibold mb-8 capitalize'
-        >
+        <h2 className='text-3xl font-semibold mb-8 capitalize'>
           My favorite tools
-        </motion.h2>
+        </h2>
 
-        <motion.div
-          initial='hidden'
-          whileInView='visible'
-          viewport={{ once: true, amount: 0.3 }}
-          variants={staggerContainer(0.5)}
-          className='grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5'
+        <Marquee
+          autoFill
+          pauseOnHover
+          play={!prefersReducedMotion}
+          speed={50}
+          gradient
+          gradientColor='var(--background)'
+          gradientWidth='12%'
         >
-          {tools.map((tool, i) => (
-            <ToolCard key={i} tool={tool}/>
+          {tools.map((tool) => (
+            <div
+              key={tool.label}
+              className='mr-5'
+            >
+              <ToolCard tool={tool} />
+            </div>
           ))}
-        </motion.div>
+        </Marquee>
       </div>
-    </motion.section>
+    </section>
   );
 };

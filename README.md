@@ -1,6 +1,6 @@
 # Personal Portfolio
 
-This repository provides a Docker-based development environment for the **personal-portfolio** project using Node.js.
+This repository provides a Docker-based development environment for the **personal-portfolio** project using Node.
 
 ---
 

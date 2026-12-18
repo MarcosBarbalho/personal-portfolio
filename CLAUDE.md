@@ -2,41 +2,44 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Stack
+## Project
 
-Single-page personal portfolio: React 19 + TypeScript + Vite, Tailwind CSS v4 (via `@tailwindcss/vite`, no `tailwind.config`), shadcn/ui (`radix-nova` style), `motion` for animations. No router, no backend, no test suite.
+Single-page personal portfolio built with React 19 + TypeScript + Vite 8, styled with Tailwind CSS v4 and shadcn/ui. No router, no backend, no test suite.
 
 ## Commands
 
 ```bash
 npm run dev       # Vite dev server on :5173
-npm run build     # tsc -b (type-check) + vite build
+npm run build     # tsc -b (type-check) then vite build
 npm run lint      # eslint .
-npm run preview   # serve the build on :4173
-npx prettier --write <file>   # formatting (config in .prettierrc)
+npm run preview   # serve the production build on :4173
+npx prettier --write .   # format (no npm script; config in .prettierrc)
 ```
 
-Docker workflow (from README):
+The README's documented workflow is Docker-based (node:25-alpine, project dir mounted as a volume):
 
 ```bash
-docker compose run --rm npm   # npm install inside node:25-alpine
+docker compose run --rm npm   # npm install inside the container
 docker compose up app         # dev server with --host on :5173
 docker compose down --remove-orphans
 ```
 
+There are no tests; `npm run build` is the type-check gate.
+
 ## Architecture
 
-- **Layout split across two roots**: `src/main.tsx` renders the fixed chrome (`Sidebar`, `FloatingMenu`, `Profile`) alongside `<App />`; `src/App.tsx` renders only the scrolling content sections in order (`Hero`, `Stats`, `Projects`, `About`, `Services`, `Resume`).
-- **Content is data-driven**: all text/content (nav links, social links, projects, education, experience, tools, services, stats, testimonials) lives in `src/constants/index.tsx`, typed by `src/types/index.tsx`. Edit content there, not in components. Section components map over these arrays and pass items to `*Card` components.
-- **In-page navigation** uses anchor hashes: `navLinks` entries (`#hero`, `#projects`, …) must match section `id`s. `#testimonials` and `#contact` are referenced in `navLinks` but no section with those ids exists yet.
-- **Animations**: sections use `motion.section` with `initial='hidden' whileInView='visible'` and the shared variants in `src/lib/animations.ts` (`staggerContainer(delay)`, `fadeUp`). Children use `variants={fadeUp}` to participate in the stagger.
-- **UI primitives**: `src/components/ui/` holds shadcn-generated components (add new ones via the shadcn CLI per `components.json`); use `cn()` from `@/lib/utils` to merge classes. Theme tokens are CSS variables in `src/index.css`.
-- **Static assets** are in `public/` and referenced by absolute path (e.g. `/images/tools/react.svg`).
+- **Layout split across two roots**: `src/main.tsx` renders the fixed/side chrome (`Sidebar`, `FloatingMenu`, `Profile`) next to `<App />`, and `src/App.tsx` renders the scrolling content sections in order (`Hero`, `Stats`, `Projects`, `About`, `Services`, `Resume`, `Contact`).
+- **Content is data-driven**: all text, links, projects, experience, tools, services and stats live in `src/constants/index.tsx` (typed by `src/types/index.tsx`) and are exported in a single `export { ... }` block at the bottom. To change portfolio content, edit constants rather than components; section components map over these arrays and pass items to `*Card` components. Image paths there are absolute public paths (e.g. `/images/tools/python.svg` → `public/images/tools/`).
+- **Navigation is hash-anchor based**: `navLinks` hrefs (`#hero`, `#projects`, …) must match the `id` on each section component. Buttons that jump to a section use `<Button asChild><a href='#id'>`.
+- **Contact form** (`ContactForm.tsx`) posts to Web3Forms from the browser; it needs `VITE_WEB3FORMS_ACCESS_KEY` (see `.env.example`, put it in `.env.local` / the host's env vars) and renders nothing while that is unset.
+- **`testimonials` in constants is placeholder data** (not real reviews) — don't render it.
+- **No entrance animations**: the owner wants all content visible immediately on load — don't add fade-in/scroll-reveal effects (the `motion` library was removed). Hover transitions via Tailwind are fine.
+- **UI primitives**: `src/components/ui/` is shadcn-generated (style `radix-nova`, see `components.json`); add new ones via the shadcn CLI. Use `cn()` from `@/lib/utils` for conditional classes.
+- **Theming**: Tailwind v4 is configured in CSS, not a JS config — theme tokens/CSS variables are in `src/index.css`.
+- **Path alias**: `@/` → `src/` (set in `vite.config.ts` and tsconfig).
 
 ## Conventions
 
-- Import via the `@/` alias (→ `src/`).
-- Named exports for components (`export const Hero = () => ...`).
-- Files start with the `@copyright 2026 Marcos Barbalho / @license Apache-2.0` header comment; imports grouped under comments (`// Node Modules`, `// Components`, `// Constants`, …).
-- Prettier: single quotes (incl. JSX), semicolons, 80 cols, one JSX attribute per line.
+- Prettier: single quotes (including JSX), semicolons, 80 cols, one JSX attribute per line.
+- Components are named exports (`export const Foo = () => ...`), with a `@copyright` / `@license Apache-2.0` header and imports grouped under comments (`// Node Modules`, `// Custom Modules`, `// Components`, `// Constants`).
 - TS is strict about unused locals/params and uses `verbatimModuleSyntax` — use `import type` for type-only imports.

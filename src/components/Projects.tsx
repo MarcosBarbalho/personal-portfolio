@@ -3,12 +3,6 @@
  * @license Apache-2.0
  */
 
-// Node Modules
-import { motion } from 'motion/react';
-
-// Custom Modules
-import { staggerContainer } from '@/lib/animations';
-
 // Components
 import { SectionHeader } from '@/components/SectionHeader';
 import { ProjectCard } from '@/components/ProjectCard';
@@ -18,11 +12,7 @@ import { projectsData } from '@/constants';
 
 export const Projects = () => {
   return (
-    <motion.section
-      initial='hidden'
-      whileInView='visible'
-      viewport={{ once: true, amount: 0.3 }}
-      variants={staggerContainer(0)}
+    <section
       className='mt-30 scroll-mt-10'
       id='projects'
     >
@@ -31,13 +21,7 @@ export const Projects = () => {
         title='My featured projects'
       />
 
-      <motion.div
-        className='grid  md:grid-cols-2 gap-10 mt-10'
-        initial='hidden'
-        whileInView='visible'
-        viewport={{ once: true, amount: 0.3 }}
-        variants={staggerContainer(0.5)}
-      >
+      <div className='grid  md:grid-cols-2 gap-10 mt-10'>
         {projectsData.map((project, i) => (
           <ProjectCard
             key={i}
@@ -47,7 +31,7 @@ export const Projects = () => {
             title={project.title}
           />
         ))}
-      </motion.div>
-    </motion.section>
+      </div>
+    </section>
   );
 };

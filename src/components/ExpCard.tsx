@@ -6,7 +6,13 @@
 // Types
 import type { ExperienceType } from '@/types';
 
-export const ExpCard = ({ item }: { item: ExperienceType }) => {
+export const ExpCard = ({
+  item,
+  institutePrefix,
+}: {
+  item: ExperienceType;
+  institutePrefix?: string;
+}) => {
   return (
     <div className='relative group'>
       <div className='absolute -left-7.5 top-2 size-3 bg-muted-foreground group-hover:bg-primary rounded-full transition duration-300'></div>
@@ -18,7 +24,7 @@ export const ExpCard = ({ item }: { item: ExperienceType }) => {
       <h3 className='text-lg font-semibold mt-1'>{item.title}</h3>
 
       <p className='text-sm text-neutral-400 mb-1'>
-        Course by{' '}
+        {institutePrefix && `${institutePrefix} `}
         <span className='font-medium text-foreground'>{item.institute}</span>
       </p>
 
