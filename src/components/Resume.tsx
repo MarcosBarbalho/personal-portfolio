@@ -3,6 +3,10 @@
  * @license Apache-2.0
  */
 
+// Node Modules
+import { useSyncExternalStore } from 'react';
+import MarqueeImport from 'react-fast-marquee';
+
 // Components
 import { SectionHeader } from '@/components/SectionHeader';
 import { ExpCard } from '@/components/ExpCard';
@@ -11,7 +15,27 @@ import { ToolCard } from '@/components/ToolCard';
 // Constants
 import { education, experience, tools } from '@/constants';
 
+// react-fast-marquee ships only CommonJS; Vite's dev pre-bundling hands back
+// the module object ({ default: Marquee }) while the production build unwraps it.
+const Marquee =
+  (MarqueeImport as unknown as { default?: typeof MarqueeImport }).default ??
+  MarqueeImport;
+
+const reducedMotionQuery = window.matchMedia(
+  '(prefers-reduced-motion: reduce)',
+);
+
+const subscribeReducedMotion = (onChange: () => void) => {
+  reducedMotionQuery.addEventListener('change', onChange);
+  return () => reducedMotionQuery.removeEventListener('change', onChange);
+};
+
 export const Resume = () => {
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => reducedMotionQuery.matches,
+  );
+
   return (
     <section
       className='mt-30 scroll-mt-10'
@@ -63,14 +87,24 @@ export const Resume = () => {
           My favorite tools
         </h2>
 
-        <div className='grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5'>
-          {tools.map((tool, i) => (
-            <ToolCard
-              key={i}
-              tool={tool}
-            />
+        <Marquee
+          autoFill
+          pauseOnHover
+          play={!prefersReducedMotion}
+          speed={50}
+          gradient
+          gradientColor='var(--background)'
+          gradientWidth='12%'
+        >
+          {tools.map((tool) => (
+            <div
+              key={tool.label}
+              className='mr-5 w-32'
+            >
+              <ToolCard tool={tool} />
+            </div>
           ))}
-        </div>
+        </Marquee>
       </div>
     </section>
   );
