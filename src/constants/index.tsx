@@ -16,16 +16,17 @@ import type {
  */
 import {
   Blocks,
-  Bot,
   Briefcase,
+  CreditCard,
   FileText,
+  FlaskConical,
   Home,
-  Layers,
   Mail,
   MonitorCog,
   MousePointer2,
   Settings,
   User,
+  Workflow,
 } from 'lucide-react';
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 
@@ -210,32 +211,32 @@ const tools: ToolsType[] = [
 const services: ServiceType[] = [
   {
     title: 'API Development',
-    desc: 'Building scalable and reliable interfaces that enable seamless communication between different software systems.',
-    projects: '30+ Projects',
+    desc: 'Designing and building REST APIs with Laravel and Node.js, with stable contracts, clear documentation, and containerized environments that run the same everywhere.',
     icon: <MonitorCog className='h-6 w-6 text-green-400' />,
   },
   {
-    title: 'Dockerization',
-    desc: 'Packaging applications into containers to ensure consistent environments and streamlined deployment across different systems.',
-    projects: '20+ Projects',
-    icon: <Layers className='h-6 w-6 text-green-400' />,
-  },
-  {
-    title: 'Automated Tests',
-    desc: 'Writing and running tests to automatically verify that software behaves as expected and prevent regressions.',
-    projects: '100+ Projects',
-    icon: <Bot className='h-6 w-6 text-green-400' />,
-  },
-  {
     title: 'Integrations',
-    desc: 'Connecting different systems and services to enable seamless data exchange and unified workflows.',
-    projects: '30+ Projects',
+    desc: 'Connecting platforms to third-party services such as airline booking and ticketing APIs, payment gateways, and messaging platforms, with reliable error handling and retries.',
     icon: <Blocks className='h-6 w-6 text-green-400' />,
   },
   {
+    title: 'Event-Driven Architecture',
+    desc: 'Building systems around queues and asynchronous processing, so workloads scale with traffic peaks and failures stay isolated instead of cascading.',
+    icon: <Workflow className='h-6 w-6 text-green-400' />,
+  },
+  {
+    title: 'Payment & Transaction Processing',
+    desc: 'Developing secure backends for financial and online sales operations, focused on data integrity, transaction consistency, and regulatory compliance.',
+    icon: <CreditCard className='h-6 w-6 text-green-400' />,
+  },
+  {
+    title: 'Automated Tests',
+    desc: 'Writing unit, integration, and API tests that verify behavior automatically, catch regressions early, and make refactoring safe.',
+    icon: <FlaskConical className='h-6 w-6 text-green-400' />,
+  },
+  {
     title: 'Interface Development',
-    desc: 'Building responsive and interactive interfaces that deliver smooth and engaging user experiences.',
-    projects: '20+ Projects',
+    desc: 'Building responsive, accessible interfaces with React, Vue, and Angular that deliver smooth and engaging user experiences.',
     icon: <MousePointer2 className='h-6 w-6 text-green-400' />,
   },
 ];
