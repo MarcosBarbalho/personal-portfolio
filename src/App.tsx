@@ -10,6 +10,8 @@ import { Projects } from '@/components/Projects';
 import { About } from '@/components/About';
 import { Services } from '@/components/Services';
 import { Resume } from '@/components/Resume';
+import { Contact } from '@/components/Contact';
+import { Footer } from '@/components/Footer';
 
 export const App = () => {
   return (
@@ -20,6 +22,8 @@ export const App = () => {
       <About />
       <Services />
       <Resume />
+      <Contact />
+      <Footer />
     </main>
   );
 };

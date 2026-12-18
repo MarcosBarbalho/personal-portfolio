@@ -22,7 +22,6 @@ import {
   Home,
   Layers,
   Mail,
-  MessageCircle,
   MonitorCog,
   MousePointer2,
   Settings,
@@ -44,23 +43,21 @@ const navLinks: LinksType[] = [
     icon: Settings,
   },
   { label: 'Resume', link: '#resume', icon: FileText },
-  {
-    label: 'Reviews',
-    link: '#testimonials',
-    icon: MessageCircle,
-  },
   { label: 'Contact', link: '#contact', icon: Mail },
 ];
+
+// Shown as a mailto button in the Contact section; leave empty to hide it.
+const contactEmail = 'worktogether@marcosbarbalho.com';
 
 const socialLinks: LinksType[] = [
   {
     icon: FaLinkedin,
-    label: 'Linkedin',
+    label: 'LinkedIn',
     link: 'https://www.linkedin.com/in/marcos-barbalho-moreira-00/',
   },
   {
     icon: FaGithub,
-    label: 'Github',
+    label: 'GitHub',
     link: 'https://github.com/MarcosBarbalho/',
   },
 ];
@@ -283,6 +280,7 @@ const testimonials: TestimonialsType[] = [
 ];
 
 export {
+  contactEmail,
   socialLinks,
   projectsData,
   education,

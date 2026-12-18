@@ -37,13 +37,16 @@ export const Profile = () => {
         </div>
 
         <div className='flex gap-3 text-neutral-500'>
-          {socialLinks.map((social, i) => {
+          {socialLinks.map((social) => {
             const Icon = social.icon;
 
             return (
               <a
-                key={i}
+                key={social.label}
                 href={social.link}
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label={social.label}
                 className='hover:text-primary border-2 border-neutral-500 p-2 rounded-full hover:border-primary transition duration-200'
               >
                 <Icon className='size-4' />
@@ -52,7 +55,13 @@ export const Profile = () => {
           })}
         </div>
 
-        <Button className='mt-2' size='lg'>Let's Work Together!</Button>
+        <Button
+          asChild
+          className='mt-2'
+          size='lg'
+        >
+          <a href='#contact'>Let's Work Together!</a>
+        </Button>
       </div>
     </aside>
   );
