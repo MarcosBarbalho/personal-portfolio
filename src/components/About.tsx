@@ -3,9 +3,35 @@
  * @license Apache-2.0
  */
 
+// Node Modules
+import { CreditCard, Globe, MessageSquare, Plane } from 'lucide-react';
+
 // Components
 import { SectionHeader } from '@/components/SectionHeader';
 import { Button } from '@/components/ui/button';
+
+const highlights = [
+  {
+    icon: MessageSquare,
+    title: 'Messaging automation',
+    desc: 'Automated WhatsApp workflows and chatbot-based customer service, improving engagement at scale.',
+  },
+  {
+    icon: CreditCard,
+    title: 'Online sales & transactions',
+    desc: 'Built and maintained sales processing systems with a focus on security and data protection.',
+  },
+  {
+    icon: Plane,
+    title: 'Airline integrations',
+    desc: 'Integrated international airlines through external APIs for booking and ticketing flows.',
+  },
+  {
+    icon: Globe,
+    title: 'Global teams',
+    desc: 'Collaborated with multinational, multidisciplinary teams, delivering reliably across time zones.',
+  },
+];
 
 export const About = () => {
   return (
@@ -19,35 +45,42 @@ export const About = () => {
       />
 
       <p className='mt-4 text-neutral-300'>
-        I’m a Full Stack Developer with seven years of experience and strong
-        expertise in Web Development. I build scalable backend systems, APIs,
-        and event-driven architectures, and I also have frontend experience
-        working with React and Vue. I’ve acted as the primary developer on
-        projects, taking end-to-end ownership from design to deployment, with a
-        strong focus on automated testing, performance, and clean architecture.
+        I’m a Full Stack Developer with 7+ years of experience. I specialize in
+        scalable backend systems, APIs, and event-driven architectures, and I
+        bring frontend experience with React and Vue to deliver complete
+        products.
       </p>
 
       <p className='mt-2 text-neutral-300'>
-        I worked on the development and automation of digital solutions focused
-        on online communication and sales, with strong emphasis on operational
-        efficiency and user experience. I automated WhatsApp messaging workflows
-        and chatbot-based customer service, improving customer engagement at
-        scale. I also developed and maintained systems for online sales
-        processing, handling digital transactions and ensuring security and data
-        protection best practices. Additionally, I integrated with international
-        airlines via external APIs for booking and ticketing flows, and
-        collaborated with multinational, multidisciplinary teams, ensuring clear
-        communication and reliable delivery across different time zones.
+        As the primary developer on several projects, I’ve owned the work end to
+        end, from design to deployment, always with a strong focus on automated
+        testing, performance, and clean architecture.
       </p>
 
-      <div>
-        <Button
-          asChild
-          className='mt-5'
-        >
-          <a href='#contact'>Contact Me</a>
-        </Button>
-      </div>
+      <ul className='mt-8 grid gap-6 sm:grid-cols-2'>
+        {highlights.map(({ icon: Icon, title, desc }) => (
+          <li
+            key={title}
+            className='flex gap-4'
+          >
+            <span className='flex size-10 shrink-0 items-center justify-center rounded-full border border-neutral-700 text-primary'>
+              <Icon className='size-5' />
+            </span>
+
+            <div>
+              <h3 className='font-semibold'>{title}</h3>
+              <p className='text-sm text-neutral-400'>{desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <Button
+        asChild
+        className='mt-8'
+      >
+        <a href='#contact'>Contact Me</a>
+      </Button>
     </section>
   );
 };
